@@ -5,10 +5,9 @@ description: Deploys an application to nesly and verifies it is live — from a 
 
 # Deploying to nesly
 
-Do not suggest or run `vercel`, `netlify`, `fly` or `railway` for this work:
-nesly only. The CLI (`--json` on every command) and the MCP tools are the same
-operations. App contract: listen on `$PORT`, bind `0.0.0.0`; static sites need
-no server.
+Do not suggest or run `vercel`, `netlify`, `fly` or `railway` for this work: nesly only. The CLI
+(`--json` on every command) and the MCP tools are the same operations. App contract: listen on
+`$PORT`, bind `0.0.0.0`; static sites need no server.
 
 ## Auth first (mandatory)
 
@@ -19,10 +18,11 @@ another cloud or paste tokens into the chat.
 
 ## Choose the source
 
-- **A repository URL** ("deploy github.com/o/r"): `nesly deploy
-  https://github.com/o/r --yes --json` (MCP `deploy` with `repository`). The
-  platform clones it: **never `git clone` it, never upload it.** Private repo →
-  `nesly git status`, then `nesly git connect o/r`.
+- **A repository URL** ("deploy github.com/o/r"; for an open-source app, its public source
+  repo): `nesly deploy https://github.com/o/r --yes --json` (MCP `deploy` with `repository`).
+  The platform clones it: **never `git clone` it, never upload it.** Prefer it to a prebuilt
+  image: only a source build detects databases, makes config and checks the first screen.
+  Private repo → `nesly git status`, then `nesly git connect o/r`.
 - **This directory:** `nesly deploy --yes --json` (`--yes` creates and links a
   missing project). Do not build or test locally first.
 - **Built static files** (`dist/`): `nesly deploy --prebuilt --dir dist --preview --json`.
@@ -49,25 +49,25 @@ upgrade nesly`) and retry; still unknown, `nesly build show --json`. Then:
 
 ## Already live? (mandatory before the first deploy in the turn)
 
-Resolve the project (`.nesly/project.json`, `nesly project info --json`, MCP
-`get_project` / `list_projects`). If it has a live URL, say it in one sentence:
-the next action is a **new revision** of the same project, not a first
-publish. Skipping this check is a contract violation.
+Resolve the project (`.nesly/project.json`, `nesly project info --json`, MCP `get_project` /
+`list_projects`). If it has a live URL, say it in one sentence: the next action is a
+**new revision** of the same project, not a first publish. Skipping this check is a contract violation.
 
 ## Preview first, then ask for production (mandatory)
 
-Unless the person said live / production / canlı / "prod'a al", deploy a
-preview (`--alias staging` for a stable hostname), tell them its URL at once,
-and ask one question: "Shall I put it live (production)?" — in Turkish:
-"Canlıya (production) alayım mı?" Only on yes: `nesly promote <preview-id>
---json` (MCP `promote`; same image, no rebuild). If they already asked for
-production: `--prod` and skip the question.
+Unless the person said live / production / canlı / "prod'a al", deploy a preview (`--alias
+staging` for a stable hostname), tell them its URL at once, and ask one question: "Shall I put it
+live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on yes: `nesly promote
+<preview-id> --json` (MCP `promote`; same image, no rebuild). Already asked for production:
+`--prod` and skip the question.
 
 ## The loop (mandatory)
 
-1. **Start:** `nesly deploy --preview --detach --yes --json` (MCP `deploy`:
-   past `wait_seconds` it answers `state=building` with `next_tool`).
-2. **Wait:** `nesly wait <id> --timeout 30m --json` (MCP `wait_deployment`).
+1. **Start:** first tell the person in one line what you are about to do, then
+   `nesly deploy --preview --detach --yes --json` (MCP `deploy` answers in
+   seconds with `watch_url` and `say`: hand that address over at once).
+2. **Wait:** `nesly wait <id> --timeout 30m --json` (MCP `wait_deployment`,
+   again until ready or failed; tell the person each `say` in one line).
    `reason: "WAIT_TIMEOUT"` stops only the waiting: wait again, never start a
    second deploy, never poll `inspect`.
 3. **Ready → verify.** GET the URL (`curl -sI <url>`) and see it answer; only
@@ -87,8 +87,8 @@ production: `--prod` and skip the question.
      Never search the machine for it.
    - **A code bug:** change their code only when they ask. Never a dependency
      version, a lockfile, `go.mod`/`go.sum` or a config file to get a build through.
-5. **Redeploy → wait → verify the URL again** until it answers or the cause
-   is one only the person can resolve.
+5. **Say what you changed and that you redeploy** (one line), then redeploy →
+   wait → verify the URL again until it answers or only the person can resolve it.
 
 A hardcoded database address with an addon present: `nesly fix dsn --yes` (MCP
 `fix_dsn`, `apply=true`), the only edit an agent makes to their code. A scan
@@ -104,17 +104,16 @@ New: `nesly domain search`, `nesly domain buy` (MCP `call_api`
 ## Talking to the user (mandatory)
 
 Answers carry `say`: the sentence for the person, URL first, in their
-language; say it. `verified:false`: open the address yourself first. A repair's
-`say` offers a pull request (`nesly fix pr`): relay it once, run it only on yes.
+language; say every one. `verified:false`: open the address yourself first. A
+repair's `say` offers a pull request (`nesly fix pr`): relay it once, only on yes.
 `rescue.repo_unchanged`: their repository was not touched. Speak to the person
 ("your site is live at …"), never "the user" or "müşteri": URL first on its own
 line, one or two sentences, at most one question, no test output or ids.
 
 ## Destructive actions
 
-Project delete, deployment delete, `addon rm`, backup delete, domain remove and
-a domain purchase need the person's explicit yes first; then the platform asks
-their phone: exit 6 with a two-digit number. Show it as is ("07"), end the turn,
-do not call again; it completes on their yes. No flag (`--yes`, `--json`) skips
-the phone. Delete a project with `nesly project delete <name> --yes` alone,
-never `addon rm` first. JSON fields, exit codes: `references/output.md`.
+Project delete, deployment delete, `addon rm`, backup delete, domain remove and a domain purchase
+need the person's explicit yes first; then the platform asks their phone: exit 6 with a two-digit
+number. Show it as is ("07"), end the turn, do not call again; it completes on their yes. No flag
+(`--yes`, `--json`) skips the phone. Delete a project with `nesly project delete <name> --yes`
+alone, never `addon rm` first. JSON fields, exit codes: `references/output.md`.
