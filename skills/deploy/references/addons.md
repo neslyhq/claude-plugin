@@ -11,6 +11,22 @@ arrive on the next deploy. An app whose setup screen, README or code names
 `DATABASE_URL`, `SMTP_URL`, `REDIS_URL` or `MONGODB_URI` means an addon
 exists. Never search the machine for those values.
 
+`nesly deploy` itself creates the database or cache the build's own plan
+names from a driver in the dependency manifests (`pg`, `pgx`, `ioredis`, ...,
+the same line as `model: needs postgres (dependency pgx)`) before the build and
+says so: `Addon postgres: created (detected: dependency pgx)`, `addons[]` with
+`source`. Two more signals name a service outright: a root `docker-compose.yml`
+or `compose.yaml` service (postgres, mysql/mariadb, redis/valkey, mongo) that
+starts by default and the app is wired to (`depends_on`, `links`, an environment
+value), and the add-ons of a Heroku `app.json`. A compose file under
+`.devcontainer`, a test or override file, a profiled service, or a database
+nothing is wired to is not read. When the repository names exactly one database
+this way it is the choice. A repository the platform clones itself (git deploy)
+is read the same way; the deploy log says `addon postgres: created (detected: ...)`.
+`[[addon]]` in nesly.toml wins; `--no-addons` (MCP `no_addons`) skips
+it. An app with drivers for several databases and no compose/app.json choice
+gets none of them (row `action: "not_created"` with its `command`): ask which one.
+
 When credentials of the person's own provider are needed (sms, mailapi,
 whatsapp, voice), ask the person for them and pass them on standard input
 (`--credentials-file -`); never look for them, never put them in the chat
