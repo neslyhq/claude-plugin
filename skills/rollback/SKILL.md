@@ -37,6 +37,13 @@ nesly rollback <deployment-id> --json
 MCP `rollback` with that id. Tell the person which deployment is live again and
 that this did not rebuild or re-run migrations.
 
+The release also comes back with the production variables it last ran with
+(addon-provided and preview variables are left alone). The result's `env`
+lists the names that changed, were added back or were removed, never values:
+tell the person those names, and that a value rotated or revoked since then is
+back at its old value. Pass `--keep-env` (MCP `keep_env`) to leave the
+project's variables as they are; `env.outcome` is then `kept`.
+
 ## 3. Verify
 
 ```
