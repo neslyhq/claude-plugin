@@ -23,7 +23,7 @@ HTTPS certificates are issued by the platform once DNS is right; do not poll.
 2. Collect the registrant: name, email, E.164 phone, street, city, postal code,
    country code (optional state, organization).
 3. `nesly domain buy …` (MCP `call_api` `DomainService.PurchaseDomain`, `confirm=true`). Buying costs
-   money: explicit yes first, then the phone approval (exit 6).
+   money: explicit yes first, then the person's approval (exit 6).
 4. Then add + delegate or verify, as above.
 
 ## Pin a domain to a deployment

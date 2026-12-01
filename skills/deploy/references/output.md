@@ -57,11 +57,12 @@ approves it in the installation settings: tell the person that.
 
 ## Approval (exit 6)
 
-Money, deletes, quota and customer data wait for the person's phone. The
-command exits 6 and prints a two-digit approval number: show it as is ("07"),
-end the turn, and on their yes the platform completes the action (or repeat the
-command with `--approval <number>`). A repeat while the phone has not answered
-returns the same number and sends no second push.
+Money, deletes, quota and customer data wait for the person's approval. The
+command exits 6 and prints what to tell them; when it contains a two-digit
+number (only when the identity service gave one), show it as is ("07"). End the
+turn, and on their yes the platform completes the action (or repeat the command
+with `--approval <id>`). A repeat while it has not been answered returns the
+same approval and asks nobody a second time.
 
 ## Reasons
 

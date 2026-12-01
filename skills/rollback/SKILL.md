@@ -78,7 +78,7 @@ a forward fix unless the person asks to stop there.
 ## Contract
 
 - Rollback is not delete. Deletes (`addon rm`, project delete) are unrelated:
-  explicit yes first, then the phone approval (exit 6).
+  explicit yes first, then the person's approval (exit 6).
 - Reply directly, in the person's language: the live URL first, which revision
   is live again, at most one question.
 - Exit codes and JSON fields: the **deploy** skill's `references/output.md`.

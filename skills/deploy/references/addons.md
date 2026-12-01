@@ -108,6 +108,6 @@ its own.
 ## Removing
 
 `nesly addon rm <type>` deletes the data for good and needs an explicit yes plus
-the phone approval (exit 6). To delete a whole project use
+the person's approval (exit 6). To delete a whole project use
 `nesly project delete <name> --yes` alone: it parks the database for
 `project restore`.
