@@ -37,6 +37,7 @@ history, a file in the repository, or a command line.
 | type | injects |
 |---|---|
 | `postgres`, `mysql`, `mssql`, `mongo` | `DATABASE_URL` / `MONGODB_URI`, spelled for the driver the build found |
+| `mongo` | MongoDB-compatible, not MongoDB: FerretDB on PostgreSQL. No multi-document transactions, no change streams, no collation in indexes (Parse Server needs `createIndexUserUsernameCaseInsensitive`/`createIndexUserEmailCaseInsensitive` set to false; Rocket.Chat does not start). Do not change the app's code to work around it; say so |
 | `valkey` | `REDIS_URL` / `VALKEY_URL`; a server of the project's own, any key and channel name works |
 | `bucket` | `AWS_*` (S3-compatible); `--mount <path>` also shows it as a directory (files the app writes to its own disk, e.g. `App_Data`, are kept) |
 | `oidc` | `OIDC_*` (issuer URL, client id and secret) — login for the app |
