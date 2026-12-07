@@ -108,7 +108,9 @@ its own.
 
 ## Removing
 
-`nesly addon rm <type>` deletes the data for good and needs an explicit yes plus
-the person's approval (exit 6). To delete a whole project use
+`nesly addon rm <type>` cuts access and needs an explicit yes plus the person's
+approval (exit 6; several projects: `--project a,b,c`, one approval). A database's data is
+held for the recovery window (30 days) and then deleted; adding the addon again gives an
+empty database. To delete a whole project use
 `nesly project delete <name> --yes` alone: it parks the database for
 `project restore`.
