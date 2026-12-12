@@ -15,7 +15,7 @@ Claude Code. One install brings:
 
 ```
 # prerequisite: the CLI
-curl -fsSL https://nesly.net/install.sh | sh   # Windows PowerShell: irm https://nesly.net/install.ps1 | iex
+curl -fsSL https://nesly.net/install.sh | sh   # Windows PowerShell: curl.exe -fsSL https://nesly.net/install.ps1 | Out-String | iex
 nesly login
 
 # the plugin (inside Claude Code)
