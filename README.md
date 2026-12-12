@@ -15,7 +15,7 @@ Claude Code. One install brings:
 
 ```
 # prerequisite: the CLI
-brew install neslyhq/tap/nesly
+curl -fsSL https://nesly.net/install.sh | sh   # Windows PowerShell: irm https://nesly.net/install.ps1 | iex
 nesly login
 
 # the plugin (inside Claude Code)

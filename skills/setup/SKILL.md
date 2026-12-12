@@ -10,8 +10,9 @@ MCP server (`nesly mcp`) are the same operations with the same credentials.
 
 ## Steps
 
-1. **CLI installed?** `nesly --version`. If not: `brew install neslyhq/tap/nesly`
-   (other systems: https://nesly.net/docs/agents/).
+1. **CLI installed?** `nesly --version`. If not: macOS/Linux
+   `curl -fsSL https://nesly.net/install.sh | sh` (or `brew install neslyhq/tap/nesly`),
+   Windows PowerShell `irm https://nesly.net/install.ps1 | iex`.
 2. **Signed in?** Call MCP `whoami`, or `nesly whoami --json`. Read
    `signed_in` and, when it is false, `reason`:
    - `api-unreachable` (`retryable: true`) — a session is stored, the API went
