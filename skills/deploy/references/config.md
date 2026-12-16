@@ -7,15 +7,18 @@ the file.
 
 Everything here is optional: the platform detects the project and a deploy
 works without a file. Write a key only to change what the platform chose.
-`nesly init` writes a starting file for a JavaScript project it recognises;
-the rest you write by hand. The file lives in the repository root, so it is
+`nesly init` writes a starting file for any project it recognises (a
+JavaScript framework, Go, Python, PHP, .NET, Ruby, Java, Rust or a Dockerfile)
+and never overwrites an existing one; `nesly app validate` checks it. The file lives in the repository root, so it is
 reviewed with the code and travels with a fork and with a rollback.
 
 Every key, with default and what a wrong value does: the docs site's `/docs/config/` page; `nesly docs "<question>"` finds it as the first hit and prints its full URL.
 
 ## Precedence
 
-`nesly.toml` in the repository wins over the project's saved settings
+A flag on `nesly deploy` (`--start`, `--release`, `--install`, `--command`,
+`--output`, `--memory`, `--port`) wins over everything for that one deploy and
+changes nothing on disk or on the project. `nesly.toml` in the repository wins over the project's saved settings
 (`nesly build set`, `nesly env set`), which win over a Procfile and over
 detection. A setting saved with `build set` for a key the file also sets has no
 effect; edit the file instead.
@@ -52,6 +55,10 @@ port = 8080
 path = "/healthz"
 status = 200
 
+[env]
+APP_DB_URI = "${{postgres.DATABASE_URL}}"
+APP_HOST = "0.0.0.0"
+
 [[addon]]
 kind = "postgres"
 
@@ -77,15 +84,17 @@ nesly build set --start "node server.js"
 nesly build set --release "node migrate.js"
 nesly build set --install "npm ci" --command "npm run build" --output dist
 nesly build set --root apps/web --dockerfile deploy/Dockerfile --memory 512Mi
+nesly build set --port 7860
 nesly build set --worker queue="node worker.js"
 nesly build show --json
 ```
 
 `--start`, `--install`, `--command`, `--output`, `--root` and `--dockerfile`
 set the `[build]` keys of the same name; `--release` is `[deploy] release`;
-`--memory` is `[resources] memory`; `--worker name="command"` is one
-`[[worker]]`. An empty value (`--start ""`) clears the saved setting. Nothing
-on the CLI sets `[web] port`.
+`--memory` is `[resources] memory`; `--port` is `[web] port`; `--worker
+name="command"` is one `[[worker]]`. An empty value (`--start ""`) clears the
+saved setting. Run in a directory whose `nesly.toml` already holds the key,
+`build set` refuses it (exit 2): the file would win, so edit the file.
 
 ## Start and release commands
 
@@ -104,7 +113,8 @@ release = "myapp migrate --db-host $PGHOST --db-user $PGUSER --db-name $PGDATABA
 
 `$NAME` is read by the shell when the command runs. `${{addon.NAME}}` is
 different: it is resolved by the platform when it deploys, and only in an
-environment variable's value (next section), never inside a command.
+environment variable's value or in `[env]` (next section), never inside a
+command.
 
 ## Environment variables
 
@@ -113,6 +123,7 @@ nesly env set LOG_LEVEL=info
 nesly env set DATABASE_URL < connection.txt
 nesly env set --from-file .env
 nesly env set REDASH_DATABASE_URL='${{postgres.DATABASE_URL}}'
+nesly env set REDASH_COOKIE_SECRET --generate
 nesly env refs --json
 ```
 
@@ -123,10 +134,19 @@ nesly env refs --json
   an addon.
 - Use it when the app reads a variable under its own name (`APP_DB_URI`) and
   the platform injects the same value under another (`DATABASE_URL`).
+- The same pairing in the file, committed with the code, is the `[env]` table:
+  `APP_DB_URI = "${{postgres.DATABASE_URL}}"`. Names are letters, digits and
+  `_`; `PORT` is the platform's and is refused; a reference to an addon or a
+  name the platform does not inject is an error (`nesly app validate` gives
+  the line). The build and the running app both get it, and it outranks a
+  variable of the same name saved with `env set` (`env ls --json` gives each
+  variable a `source` of `nesly.toml`, `project` or `platform`).
 - A secret goes in on standard input or from a file, never as an argument and
-  never in `nesly.toml`. A third-party secret only the person has:
-  `nesly env request KEY`.
-- `nesly.toml` has no environment table: variables are set with `env set`.
+  never in `nesly.toml`. A secret the app invents for itself (a session
+  secret, a cookie key, a salt): `nesly env set NAME --generate` makes a random
+  value, stores it and never prints it; it is refused for another service's
+  key and for a name that already has a value. A third-party secret only the
+  person has: `nesly env request KEY`.
 
 ## The names the platform injects
 
