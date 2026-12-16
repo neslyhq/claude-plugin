@@ -184,12 +184,16 @@ port = 7860
 
 ```sh
 nesly app validate
-nesly app validate --strict --json
+nesly app validate --json
 nesly app plan
 nesly app show --json
 ```
 
 `app validate` reads `nesly.toml` offline, with the rules a deploy applies: no
 login, no project. Exit 0: valid, or no file; exit 1: invalid; exit 2: wrong
-usage. An unknown key is a warning; `--strict` makes it an error. `nesly
-deploy` does not run it for you, so run it after editing the file.
+usage. A key the schema does not have is an error (`--strict=false` makes it a
+warning, as a deploy treats it): `--json` `problems[]` gives its table, line,
+column and, for a real key in the wrong table (`release` under `[build]`), the
+table it belongs to (`[deploy]`). `nesly deploy` of a directory runs the same
+check first and stops with exit 2 on a bad file; run `app validate` after
+editing to see every problem at once.
