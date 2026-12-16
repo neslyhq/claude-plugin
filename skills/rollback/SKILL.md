@@ -20,7 +20,7 @@ wrong account. On MCP 401 use the CLI.
 
 ## 1. Confirm the project and list revisions
 
-```
+```sh
 nesly project info --json
 nesly ls --limit 10 --json
 ```
@@ -30,7 +30,7 @@ healthy, not the live bad one. Ids look like `dep_…`; never invent one.
 
 ## 2. Restore service
 
-```
+```sh
 nesly rollback <deployment-id> --json
 ```
 
@@ -46,7 +46,7 @@ project's variables as they are; `env.outcome` is then `kept`.
 
 ## 3. Verify
 
-```
+```sh
 nesly project info --json
 nesly diagnose --json
 ```
@@ -60,7 +60,7 @@ bad id hoping it restarts.
 When several deploys sit between good and bad and the person needs the
 breaking change named:
 
-```
+```sh
 nesly bisect --good <good-id> --bad <bad-id> -- \
   curl -sf "$NESLY_URL/health"
 ```

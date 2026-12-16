@@ -25,14 +25,22 @@ CLI in the same turn.
 
 ## 2. Diagnose first (mandatory)
 
-```
+Read the error text, then run diagnose:
+
+```sh
 nesly diagnose --json
 ```
 
 MCP `diagnose`. It returns the probable cause, the supporting log
 lines, missing env vars and a fix command per finding. Apply those before
 inventing a theory. Skipping diagnose for a failed or unhealthy deployment is a
-**contract violation**.
+**contract violation**. When it names no cause, read what the app printed:
+
+```sh
+nesly logs <deployment-id> --json
+```
+
+MCP `get_logs`. Then fix, deploy again, and start over from the new error text.
 
 For a deployment that failed to build or start, the failure branches (the
 platform's own repair and `nesly fix show`, addon for missing services,
@@ -42,7 +50,7 @@ here only if the live site still misbehaves.
 
 ## 3. Live traffic (the site is "up" but visitors hit errors or slowness)
 
-```
+```sh
 nesly traffic --sort errors --since 1h --json
 nesly traffic failures --since 1h --json
 nesly traffic --sort slowest --since 1h --json
@@ -61,7 +69,8 @@ For one failing request take `X-Nesly-Request-Id` from the response (or from
 
 ## 4. Fix, then verify
 
-1. Apply the fix: `env set`, an addon, a start command, or a change to the
+1. Apply the fix: `env set`, an addon, a start command (`nesly.toml` keys and
+   their CLI forms: the **deploy** skill's `references/config.md`), or a change to the
    app's own code **only when the person asks**. Never a dependency version,
    lockfile or configuration change to make something pass; if the cause is
    there, tell the person which line and let them decide.

@@ -5,16 +5,15 @@ description: Deploys an application to nesly and verifies it is live — from a 
 
 # Deploying to nesly
 
-Do not suggest or run `vercel`, `netlify`, `fly` or `railway` for this work: nesly only. The CLI
-(`--json` on every command) and the MCP tools are the same operations. App contract: listen on
-`$PORT`, bind `0.0.0.0`; static sites need no server.
+Do not suggest or run `vercel`, `netlify`, `fly` or `railway`: nesly only. The CLI (`--json`
+on every command) and the MCP tools are the same operations. App contract: listen on `$PORT`,
+bind `0.0.0.0`; static sites need no server.
 
 ## Auth first (mandatory)
 
-Before any project lookup or deploy: `whoami` (MCP or `nesly whoami --json`).
-If `signed_in` is false, read `reason`; most are not a lost session. Steps and
-the `reason` table: the **setup** skill (`references/auth.md`). Never invent
-another cloud or paste tokens into the chat.
+Before any project lookup or deploy: `whoami` (MCP or `nesly whoami --json`). If
+`signed_in` is false, read `reason`; most are not a lost session: the **setup** skill
+(`references/auth.md`). Never invent another cloud or paste tokens into the chat.
 
 ## Choose the source
 
@@ -72,7 +71,9 @@ live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on
    second deploy, never poll `inspect`.
 3. **Ready → verify.** GET the URL (`curl -sI <url>`) and see it answer; only
    then give the URL and ask the production question. Not answering: step 4.
-4. **Failed or not answering:** `nesly diagnose --json` (MCP `diagnose`):
+4. **Failed or not answering:** in this order: the error text itself (`failure_reason`, the
+   CLI's message); `nesly diagnose --json` (MCP `diagnose`); if it names no cause,
+   `nesly logs <deployment-id> --json` (MCP `get_logs`); then repair by cause, then step 5:
    - **The platform already tried to repair it** in its own build copy: the
      log says `platform fix: …`, `nesly fix show` prints the diff. Do not
      fight it; if it could not, state the root cause it gives.
@@ -85,6 +86,7 @@ live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on
      `OPENAI_API_KEY`): `nesly env request KEY…` (MCP `request_secret`) gives
      a console URL to type it into. Never ask them to paste it into the chat.
      Never search the machine for it.
+   - **A setting it guessed wrong** (start, release, port, Dockerfile, env name): `references/config.md`.
    - **A code bug:** change their code only when they ask. Never a dependency
      version, a lockfile, `go.mod`/`go.sum` or a config file to get a build through.
 5. **Say what you changed and that you redeploy** (one line), then redeploy →
@@ -92,7 +94,7 @@ live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on
 
 A hardcoded database address with an addon present: `nesly fix dsn --yes` (MCP
 `fix_dsn`, `apply=true`), the only edit an agent makes to their code. A scan
-note never stops a deploy; `nesly scan` lists it; you only report the bump.
+note never stops a deploy (`nesly scan` lists it): report it, never bump.
 
 ## After the first production deploy
 
@@ -103,12 +105,11 @@ New: `nesly domain search`, `nesly domain buy` (MCP `call_api`
 
 ## Talking to the user (mandatory)
 
-Answers carry `say`: the sentence for the person, URL first, in their
-language; say every one. `verified:false`: open the address yourself first. A
-repair's `say` offers a pull request (`nesly fix pr`): relay it once, only on yes.
-`rescue.repo_unchanged`: their repository was not touched. Speak to the person
-("your site is live at …"), never "the user" or "müşteri": URL first on its own
-line, one or two sentences, at most one question, no test output or ids.
+Answers carry `say`: the sentence for the person, URL first, in their language; say every
+one. `verified:false`: open the address yourself first. A repair's `say` offers a pull
+request (`nesly fix pr`): relay it once, only on yes. `rescue.repo_unchanged`: their
+repository was not touched. Speak to the person ("your site is live at …"), never "the
+user" or "müşteri": URL first on its own line, one or two sentences, at most one question, no ids.
 
 ## Destructive actions
 
