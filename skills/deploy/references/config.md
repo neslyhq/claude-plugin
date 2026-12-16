@@ -11,6 +11,8 @@ works without a file. Write a key only to change what the platform chose.
 the rest you write by hand. The file lives in the repository root, so it is
 reviewed with the code and travels with a fork and with a rollback.
 
+Every key, with default and what a wrong value does: the docs site's `/docs/config/` page; `nesly docs "<question>"` finds it as the first hit and prints its full URL.
+
 ## Precedence
 
 `nesly.toml` in the repository wins over the project's saved settings
