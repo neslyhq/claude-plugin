@@ -74,6 +74,7 @@ MCP names the tool. Frequent ones:
 | `WAIT_TIMEOUT` | the deployment is still running: `wait` again |
 | `START_MISSING_ENV` | `diagnose` lists the variables; addon, a self-generated secret (the platform makes it: deploy again) or the person's own secret (deploy skill) |
 | `ADDON_MISSING` | `addon add <type>` |
+| `ADDON_NEEDS_PROJECT` | declare `[[addon]]` with `kind = "<type>"` in nesly.toml, then `deploy` |
 | `PROJECT_NOT_FOUND` | `list_projects`; `deploy` with `create=true` |
 | `NO_SOURCE` | `dir` set to the source directory, or `repository` set to a git URL |
 | `APPROVAL_PENDING` | the person answers the approval, then repeat the call |

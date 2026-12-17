@@ -11,6 +11,11 @@ cannot see. In this order:
 4. Check it offline: `nesly app validate --json`.
 5. Only then deploy.
 
+The first deploy creates the project, so an addon the app needs (a database, a cache) goes in
+`nesly.toml` as `[[addon]]` with `kind = "postgres"` (the deploy creates it with the project):
+`nesly addon add` needs the project to exist already. `--ttl` belongs to the deploy that creates
+the project (or to `nesly project create`); a deploy of a project made earlier refuses it.
+
 Look in the code for what the app needs to start:
 
 - Required environment variables: search for `fetch_env!`, `ENV.fetch`, `ENV[`, `process.env`,
