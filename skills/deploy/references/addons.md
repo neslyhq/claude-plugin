@@ -40,6 +40,7 @@ history, a file in the repository, or a command line.
 | `mongo` | MongoDB-compatible, not MongoDB: FerretDB on PostgreSQL. No multi-document transactions, no change streams, no collation in indexes (Parse Server needs `createIndexUserUsernameCaseInsensitive`/`createIndexUserEmailCaseInsensitive` set to false; Rocket.Chat does not start). Do not change the app's code to work around it; say so |
 | `valkey` | `REDIS_URL` / `VALKEY_URL`; a server of the project's own, any key and channel name works |
 | `bucket` | `AWS_*` (S3-compatible); `--mount <path>` also shows it as a directory (files the app writes to its own disk, e.g. `App_Data`, are kept) |
+| `sqlite` | `NESLY_SQLITE_PATH`, `NESLY_SQLITE_REPLICA_URL` next to the bucket's `AWS_*`; `--path <file>` names the app's SQLite file (see `## sqlite`) |
 | `oidc` | `OIDC_*` (issuer URL, client id and secret) — login for the app |
 | `mail` | `SMTP_URL`, `SMTP_HOST/PORT/USER/PASSWORD/FROM`, `MAIL_*` |
 | `mailapi`, `sms`, `voice`, `whatsapp` | the person's own provider account, below |
@@ -105,6 +106,23 @@ stack is the `sip` addon).
 `nesly addon add model <id>` takes an id from `nesly models list` (Pro plan);
 the app gets `OPENAI_BASE_URL` and `OPENAI_API_KEY` too unless the project sets
 its own.
+
+## sqlite
+
+`nesly addon add sqlite --path data/app.db --yes --json` (or `[[addon]] kind = "sqlite"`
+with `path` in nesly.toml) for an app whose data lives in one SQLite file. The file
+stays on the container's own disk; the platform restores it from a copy in the
+project's bucket when the app starts and streams it back about once a second. The
+bucket is created when the project has none (the answer says `bucket: created (needed
+by sqlite)`); the copy counts in its storage. One instance runs: a crash loses at
+most the last second, a deploy waits about a minute for the old instance. Ask the
+person for the file when the code does not name it; never guess the path. Refused:
+a project with a worker or more than one service, `/`, `/tmp`, `:memory:`, system
+paths, a path under the bucket's `--mount`; `addon rm bucket` while it exists;
+`deploy --image`; a rollback to a release built before it (deploy that commit
+again from source). The platform makes the database WAL mode itself: do not change the
+app's journal mode. Where it is not open for the account yet, the CLI says so: use
+`postgres` instead.
 
 ## Removing
 
