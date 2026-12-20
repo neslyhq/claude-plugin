@@ -123,7 +123,7 @@ nesly env set LOG_LEVEL=info
 nesly env set DATABASE_URL < connection.txt
 nesly env set --from-file .env
 nesly env set REDASH_DATABASE_URL='${{postgres.DATABASE_URL}}'
-nesly env set REDASH_COOKIE_SECRET --generate
+nesly env set SESSION_SECRET --generate
 nesly env refs --json
 ```
 
@@ -143,9 +143,11 @@ nesly env refs --json
   variable a `source` of `nesly.toml`, `project` or `platform`).
 - A secret goes in on standard input or from a file, never as an argument and
   never in `nesly.toml`. A secret the app invents for itself (a session
-  secret, a cookie key, a salt): `nesly env set NAME --generate` makes a random
-  value, stores it and never prints it; it is refused for another service's
-  key and for a name that already has a value. A third-party secret only the
+  secret, a cookie key, a salt): declare it in `[env]` as
+  `NAME = "${{generate.hex32}}"` (formats: alnum32, hex16, hex32, hex64,
+  laravel) and the deploy makes a random value once, stores it and never prints
+  it; a name is never taken for such a secret by how it is spelled. A value
+  already set is never replaced. A third-party secret only the
   person has: `nesly env request KEY`.
 
 ## The names the platform injects
