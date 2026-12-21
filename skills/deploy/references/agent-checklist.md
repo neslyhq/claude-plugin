@@ -23,6 +23,9 @@ Look in the code for what the app needs to start:
   `[env]` or with `nesly env set`.
 - A step that must run after the build (asset compile, migrations, a post-install script in
   `composer.json`, `package.json`, a `Makefile`): put it in the build or release command.
+- What `/` answers. A blank 404 there is reported as not usable. When the app serves no page at
+  `/` (an API, a server with a protocol of its own), declare `[health]` `path` with a route that
+  answers 200; the app is then judged by that route.
 - A Dockerfile may have been written for another environment: read it before you trust it.
 
 A value that is not a real secret (a feature flag, an OAuth client id for a login you will not
