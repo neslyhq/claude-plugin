@@ -3,7 +3,12 @@
 You know this repository better than the platform does: read it, then tell the platform what it
 cannot see. In this order:
 
-1. Read the README, the docs folder and the env example file (`.env.example`, `.env.sample`).
+1. Read the repository's own install sources, in the order `nesly reference install-sources` prints (README,
+   INSTALL, docs, Dockerfile and entrypoint, compose file, env example, config samples, Procfile, Makefile,
+   UPGRADE notes, the package manifest scripts). `nesly app plan` lists which of them this directory has. Write
+   a service (database, cache, queue), a variable name or an install flag in `nesly.toml` only when one of
+   those files says it; name the file when you tell the person why. A flag that marks the program as installed
+   is written after the install step has run, never made up.
 2. Read the settings schema: `nesly docs config` (and `nesly docs env`, `nesly docs release` when you need them).
 3. Write `nesly.toml` before the deploy: the build, start and release commands, the names of the
    environment variables, a placeholder for each value that is not a real secret, and
