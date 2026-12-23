@@ -110,8 +110,10 @@ its own.
 ## sqlite
 
 `nesly addon add sqlite --path data/app.db --yes --json` (or `[[addon]] kind = "sqlite"`
-with `path` in nesly.toml) for an app whose data lives in one SQLite file. The file
-stays on the container's own disk; the platform restores it from a copy in the
+with `path` in nesly.toml) for an app whose data lives in one SQLite file. The running
+database lives in the app's memory (it counts against the memory limit: a database
+that does not fit stops the app with `START_SQLITE_MEMORY`); do not delete, rename or
+recreate the file. The platform restores it from a copy in the
 project's bucket when the app starts and streams it back about once a second. The
 bucket is created when the project has none (the answer says `bucket: created (needed
 by sqlite)`); the copy counts in its storage. One instance runs: a crash loses at
