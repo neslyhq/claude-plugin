@@ -87,19 +87,19 @@ live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on
      a console URL to type it into. Never ask them to paste it into the chat.
      Never search the machine for it.
    - **A setting it guessed wrong** (start, release, port, Dockerfile, env name): `references/config.md`.
-   - **A code bug:** change their code only when they ask. Never a dependency
-     version, a lockfile, `go.mod`/`go.sum` or a config file to get a build through.
+   - **A code bug, or `code_change` in the answer** (rule out a variable or addon
+     first): show the diff and ask; edit only after their yes, else report it. No
+     dependency, lockfile, `go.mod`/`go.sum` or config edit without it.
 5. **Say what you changed and that you redeploy** (one line), then redeploy →
    wait → verify the URL again until it answers or only the person can resolve it.
 
 A hardcoded database address with an addon present: `nesly fix dsn --yes` (MCP
-`fix_dsn`, `apply=true`), the only edit an agent makes to their code. A scan
-note never stops a deploy (`nesly scan` lists it): report it, never bump.
+`fix_dsn`, `apply=true`), the one edit made without asking. Scan notes never stop
+a deploy (`nesly scan`): report, never bump.
 
 ## After the first production deploy
 
-Ask once: "Do you have your own domain, or shall we get a new one?" in Turkish:
-"Özel alan adın var mı, yoksa yenisini mi alalım?" Own: `nesly domain add`.
+Ask once "your own domain, or a new one?", in Turkish: "Özel alan adın var mı, yoksa yenisini mi alalım?" Own: `nesly domain add`.
 New: `nesly domain search`, `nesly domain buy` (MCP `call_api`
 `DomainService.PurchaseDomain`, with `confirm=true`). Steps: `references/domains.md`.
 
