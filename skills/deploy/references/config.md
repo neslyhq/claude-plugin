@@ -71,7 +71,7 @@ command = "node worker.js"
   `machine`, `secrets_scan_omit`, `rescue` and the `[build.args]` table
   (Dockerfile `ARG` values). `output` (a static site) and `start` (a server)
   do not go together: `start` wins.
-- `[[addon]]` also takes `mount` (kind `bucket`), `model` (kind `model`) and `path` (kind `sqlite`, required for it).
+- `[[addon]]` also takes `mount` or `mounts = [...]` (kind `bucket`), `model` (kind `model`) and `path` (kind `sqlite`, required for it).
 - `[[redirect]]` (`from`, `to`, `status`), `[[header]]` (`for`, `values`) and
   `[[rewrite]]` (`from`, `to`) shape a site's responses.
 - `release` and `timeout` are `[deploy]` keys: a release command is not a

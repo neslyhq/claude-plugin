@@ -39,7 +39,7 @@ history, a file in the repository, or a command line.
 | `postgres`, `mysql`, `mssql`, `mongo` | `DATABASE_URL` / `MONGODB_URI`, spelled for the driver the build found |
 | `mongo` | MongoDB-compatible, not MongoDB: FerretDB on PostgreSQL. No multi-document transactions, no change streams, no collation in indexes (Parse Server needs `createIndexUserUsernameCaseInsensitive`/`createIndexUserEmailCaseInsensitive` set to false; Rocket.Chat does not start). Do not change the app's code to work around it; say so |
 | `valkey` | `REDIS_URL` / `VALKEY_URL`; a server of the project's own, any key and channel name works |
-| `bucket` | `AWS_*` (S3-compatible); `--mount <path>` also shows it as a directory (files the app writes to its own disk, e.g. `App_Data`, are kept) |
+| `bucket` | `AWS_*` (S3-compatible); `--mount <path>` also shows it as a directory (files the app writes to its own disk, e.g. `App_Data`, are kept); repeat `--mount` for several, each its own folder of the one bucket (the flags name the whole set). A deploy mounts every directory the repository declares (Dockerfile `VOLUME`, root compose volumes) |
 | `sqlite` | `NESLY_SQLITE_PATH`, `NESLY_SQLITE_REPLICA_URL` next to the bucket's `AWS_*`; `--path <file>` names the app's SQLite file (see `## sqlite`) |
 | `oidc` | `OIDC_*` (issuer URL, client id and secret) — login for the app |
 | `mail` | `SMTP_URL`, `SMTP_HOST/PORT/USER/PASSWORD/FROM`, `MAIL_*` |
