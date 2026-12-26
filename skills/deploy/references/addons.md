@@ -123,7 +123,7 @@ a project with a worker or more than one service, `/`, `/tmp`, `:memory:`, syste
 paths, a path under the bucket's `--mount`; `addon rm bucket` while it exists;
 `deploy --image`; a rollback to a release built before it (deploy that commit
 again from source). The platform makes the database WAL mode itself: do not change the
-app's journal mode. Where it is not open for the account yet, the CLI says so: use
+app's journal mode. If the app already has a database path or data directory setting, no code change is needed: give the sqlite addon the path `<dir>/<file>.db` (the file the app opens there) and point the setting at it; `/tmp` cannot be used. Only the database file is kept, not other files in that directory. Where it is not open for the account yet, the CLI says so: use
 `postgres` instead.
 
 ## Removing
