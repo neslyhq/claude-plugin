@@ -144,7 +144,7 @@ nesly env refs --json
 - A secret goes in on standard input or from a file, never as an argument and
   never in `nesly.toml`. A secret the app invents for itself (a session
   secret, a cookie key, a salt): declare it in `[env]` as
-  `NAME = "${{generate.hex32}}"` (formats: alnum32, hex16, hex32, hex64,
+  `NAME = "${{generate.hex32}}"` (formats: alnum32, base64-32, hex16, hex32, hex64,
   laravel) and the deploy makes a random value once, stores it and never prints
   it; a name is never taken for such a secret by how it is spelled. A value
   already set is never replaced. A third-party secret only the
@@ -219,3 +219,7 @@ column and, for a real key in the wrong table (`release` under `[build]`), the
 table it belongs to (`[deploy]`). `nesly deploy` of a directory runs the same
 check first and stops with exit 2 on a bad file; run `app validate` after
 editing to see every problem at once.
+
+- `declare_format` in `env_findings` (`ENCRYPTION_KEY`, `SIGNING_KEY`): the app
+  decodes this key and only it knows the format. Read in the source how it is
+  decoded, then declare `NAME = "${{generate.<format>}}"` and deploy.

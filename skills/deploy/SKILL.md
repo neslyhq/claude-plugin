@@ -81,7 +81,7 @@ live (production)?" — in Turkish: "Canlıya (production) alayım mı?" Only on
      `nesly addon add <type> --yes --json`. Catalog: `references/addons.md`.
    - **Missing env — a value the app makes up itself** (kind `self_generated`:
      `JWT_SECRET`, `APP_KEY`, …): the platform generates it itself on the
-     deploy. You generate nothing and ask nobody: deploy again.
+     deploy: deploy again. `declare_format`: see `references/config.md`.
    - **Missing env — a third-party secret** (kind `third_party`: `STRIPE_*`,
      `OPENAI_API_KEY`): `nesly env request KEY…` (MCP `request_secret`) gives
      a console URL to type it into. Never ask them to paste it into the chat.
