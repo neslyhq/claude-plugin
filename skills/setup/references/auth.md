@@ -29,8 +29,8 @@ bounds its own wait (10 minutes, or the code's expiry): do not wrap it in
 `timeout`, which stock macOS does not even have. Say in one line that a browser
 window is waiting for them, then call whoami again and carry on.
 
-With a password in the environment there is a no-browser path:
-`NESLY_PASSWORD=… nesly login --email <account>` (plus `--otp` when MFA asks).
+With no browser on this machine run `nesly login --no-browser`: it prints a URL
+and a code; give both to the person, it waits for their approval.
 
 Only if the CLI is absent, or login returns an error, tell the person to run
 `nesly login`, then `nesly mcp setup`, and restart the agent tool.
